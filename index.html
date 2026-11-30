@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>[ 김은솔 ]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;700&family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #0f0f0f;
+      --red: #c41e3a;
+      --green: #adff2f;
+      --white: #ece8e1;
+      --grey: #4a4a4a;
+      --border: #1e1e1e;
+      /* alias */
+      --yellow: var(--green);
+      --pink: var(--red);
+      --cyan: var(--green);
+    }
+
+    body.calm {
+      --bg: #f8f6f2;
+      --surface: #f0ece6;
+      --yellow: #e8a020;
+      --pink: #c2556e;
+      --cyan: #3a7fb5;
+      --white: #1a1a1a;
+      --grey: #888;
+      --border: #ddd5c8;
+      cursor: default;
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: crosshair;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    /* ══════════════════════════════
+    THEME (default)
+    ══════════════════════════════ */
+
+    /* 고딕 세리프 헤딩 */
+    .hero-name,
+    .about-block h2,
+    .cert-title {
+      font-family: 'IM Fell English', serif !important;
+      letter-spacing: 0.03em;
+    }
+    .hero-name { font-size: clamp(52px, 9vw, 120px); line-height: 1; }
+    .about-block h2 { font-size: 2.8rem; }
+
+    /* nav 로고 */
+    .nav-logo {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.15em;
+      color: var(--white);
+    }
+
+    /* 섹션 라벨 — 브라켓 스타일 */
+    .section-label {
+      color: var(--red);
+      letter-spacing: 0.4em;
+    }
+    .section-label::before {
+      content: '†';
+      margin-right: 8px;
+      font-size: 0.8rem;
+    }
+
+    /* 히어로 태그 */
+    .hero-tag { color: var(--red); font-style: italic; }
+
+    /* hero em */
+    .hero-sub em { color: var(--green); }
+
+    /* 히어로 스크롤 라인 */
+    .hero-scroll::before { background: var(--red); }
+
+    /* pill — 평행사변형 */
+    .pill {
+      transform: skewX(-6deg);
+      border-color: #2a2a2a;
+    }
+    .pill > * { transform: skewX(6deg); }
+    .pill.y::before { background: var(--green); }
+    .pill.p::before { background: var(--red); }
+    .pill.c::before { background: var(--green); }
+    .y .pill-dot { background: var(--green); }
+    .p .pill-dot { background: var(--red); }
+    .c .pill-dot { background: var(--green); }
+
+    /* cert box — 상단 라인 레드/그린 */
+    .cert-box::before {
+      background: linear-gradient(90deg, var(--red), #1a1a1a, var(--green));
+    }
+
+    /* tag 컬러 리맵 */
+    .tag-active { color: var(--green); border-color: var(--green); }
+    .tag-soon   { color: #ffcc00;      border-color: #ffcc00; }
+    .tag-interest { color: var(--red); border-color: var(--red); }
+
+    /* nav hover */
+    .nav-links a:hover { color: var(--green); }
+
+    /* link card arrow */
+    .link-card:hover::after { color: var(--green); }
+
+    /* link icon bg */
+    .link-icon.ig   { background: rgba(196,30,58,0.15); }
+    .link-icon.blog { background: rgba(173,255,47,0.1); }
+    .link-icon.gh   { background: rgba(173,255,47,0.1); }
+
+    /* footer 텍스트 */
+    footer { color: #2a2a2a; }
+
+    /* ══════════════════════════════
+    CALM THEME OVERRIDES
+    ══════════════════════════════ */
+
+    body.calm .hero-name,
+    body.calm .about-block h2,
+    body.calm .cert-title {
+      font-family: 'Inter', 'Noto Sans KR', sans-serif !important;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    body.calm .hero-name { font-size: clamp(44px, 8vw, 100px); }
+
+    body.calm .nav-logo {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+
+    body.calm .section-label { color: var(--pink); letter-spacing: 0.2em; }
+    body.calm .section-label::before { content: ''; margin: 0; }
+
+    body.calm .hero-tag { color: var(--pink); font-style: normal; }
+    body.calm .hero-sub em { color: var(--cyan); }
+    body.calm .hero-scroll::before { background: var(--pink); }
+
+    body.calm .pill { transform: none; border-radius: 6px; }
+    body.calm .pill > * { transform: none; }
+    body.calm .pill.y::before { background: var(--yellow); }
+    body.calm .pill.p::before { background: var(--pink); }
+    body.calm .pill.c::before { background: var(--cyan); }
+    body.calm .y .pill-dot { background: var(--yellow); }
+    body.calm .p .pill-dot { background: var(--pink); }
+    body.calm .c .pill-dot { background: var(--cyan); }
+
+    body.calm .cert-box::before {
+      background: linear-gradient(90deg, var(--pink), var(--yellow), var(--cyan));
+    }
+
+    body.calm .cert-box { border-radius: 8px; }
+    body.calm .link-card { border-radius: 8px; }
+
+    body.calm .tag-active   { color: var(--cyan); border-color: var(--cyan); }
+    body.calm .tag-soon     { color: var(--yellow); border-color: var(--yellow); }
+    body.calm .tag-interest { color: var(--pink); border-color: var(--pink); }
+
+    body.calm .nav-links a:hover { color: var(--cyan); }
+    body.calm .link-card:hover::after { color: var(--yellow); }
+
+    body.calm .link-icon.ig   { background: rgba(194,85,110,0.12); }
+    body.calm .link-icon.blog { background: rgba(58,127,181,0.1); }
+    body.calm .link-icon.gh   { background: rgba(232,160,32,0.1); }
+
+    body.calm footer { color: #aaa; }
+
+    body.calm .hero-name span { animation: none; color: var(--pink); }
+    body.calm .hero-bg-text { -webkit-text-stroke: 1px rgba(194,85,110,0.08); }
+
+    /* ── THEME TOGGLE ── */
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--grey);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+      box-shadow: 0 0 8px rgba(245,230,66,0.3);
+    }
+    body.calm .theme-toggle {
+      border-color: #e2d8cc;
+      color: #f4900c;
+      box-shadow: 0 0 10px rgba(244,144,12,0.2);
+    }
+    body.calm .theme-toggle:hover {
+      border-color: #f4900c;
+      box-shadow: 0 0 16px rgba(244,144,12,0.4);
+    }
+    .theme-toggle svg {
+      transition: transform 0.5s ease;
+    }
+    body.calm .theme-toggle svg {
+      transform: rotate(90deg);
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    body.calm::before { opacity: 0; }
+    body.calm::after { opacity: 0; }
+
+    /* ── SCANLINES ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.07) 2px,
+        rgba(0,0,0,0.07) 4px
+      );
+      pointer-events: none;
+      z-index: 998;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(6px);
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+    body.calm nav {
+      background: rgba(253,247,240,0.88);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.3em;
+      color: var(--yellow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--grey);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 32px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(120px, 22vw, 320px);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(245, 230, 66, 0.07);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: 0.05em;
+      animation: bgpulse 6s ease-in-out infinite;
+    }
+
+    @keyframes bgpulse {
+      0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.02); }
+    }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--pink);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadein 0.6s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 10vw, 130px);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      opacity: 0;
+      animation: slidein 0.8s 0.4s forwards;
+    }
+
+    .hero-name span {
+      color: var(--yellow);
+      display: inline-block;
+      animation: glitch 4s 2s infinite;
+    }
+
+    @keyframes glitch {
+      0%, 95%, 100% { clip-path: none; transform: none; }
+      96% { clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); transform: translateX(-4px); }
+      97% { clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); transform: translateX(4px); }
+      98% { clip-path: none; transform: none; }
+    }
+
+    .hero-sub {
+      margin-top: 24px;
+      font-size: 0.95rem;
+      color: var(--grey);
+      max-width: 480px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadein 0.8s 0.8s forwards;
+    }
+
+    .hero-sub em {
+      color: var(--cyan);
+      font-style: normal;
+    }
+
+    .hero-scroll {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--grey);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadein 1s 1.2s forwards;
+    }
+
+    .hero-scroll::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--pink);
+    }
+
+    /* ── DIAGONAL DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 60px;
+      background: var(--surface);
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 80px 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--pink);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      max-width: 160px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .about-block h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .about-block p {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: #888;
+    }
+
+    .about-block p strong {
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    .about-side {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: #777;
+      letter-spacing: 0.05em;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .pill::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+    }
+    .pill.y::before { background: var(--yellow); }
+    .pill.p::before { background: var(--pink); }
+    .pill.c::before { background: var(--cyan); }
+    .pill:hover { color: var(--white); border-color: #444; }
+
+    .pill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .y .pill-dot { background: var(--yellow); }
+    .p .pill-dot { background: var(--pink); }
+    .c .pill-dot { background: var(--cyan); }
+
+    /* ── NOW ── */
+    .now-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .now-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 24px;
+      transition: background 0.2s;
+    }
+    .now-item:hover {
+      background: rgba(255,255,255,0.02);
+      padding-left: 8px;
+    }
+
+    .now-item-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border: 1px solid;
+      width: fit-content;
+      margin-top: 3px;
+    }
+    .tag-active { color: var(--cyan); border-color: var(--cyan); }
+    .tag-soon { color: var(--yellow); border-color: var(--yellow); }
+    .tag-interest { color: var(--pink); border-color: var(--pink); }
+
+    .now-item-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .now-item-desc {
+      font-size: 0.82rem;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* ── CERTS ── */
+    .cert-box {
+      border: 1px solid var(--border);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .cert-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pink), var(--yellow), var(--cyan));
+    }
+    .cert-box:hover { border-color: #444; }
+
+    .cert-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+    .cert-status {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--yellow);
+      letter-spacing: 0.2em;
+      margin-top: 8px;
+    }
+    .cert-desc {
+      font-size: 0.8rem;
+      color: #555;
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+
+    /* ── LINKS ── */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--white);
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .link-card::after {
+      content: '↗';
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      color: var(--grey);
+      transition: all 0.2s;
+    }
+    .link-card:hover::after { color: var(--yellow); right: 12px; }
+    .link-card:hover { border-color: #444; background: rgba(255,255,255,0.03); }
+
+    .link-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .link-icon.ig { background: rgba(255,45,107,0.15); }
+    .link-icon.blog { background: rgba(0,240,255,0.1); }
+    .link-icon.gh { background: rgba(245,230,66,0.1); }
+    .link-icon.sc { background: rgba(255,85,0,0.12); }
+
+    .link-info small {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--grey);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .link-info span {
+      font-size: 0.85rem;
+      font-weight: 400;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: #333;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadein {
+      to { opacity: 1; }
+    }
+    @keyframes slidein {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── BAND POPUP ── */
+    .band-popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      backdrop-filter: blur(4px);
+    }
+    .band-popup-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .band-popup {
+      background: var(--surface);
+      border: 1px solid var(--red);
+      padding: 40px 48px;
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+      transform: translateY(16px);
+      transition: transform 0.25s ease;
+      text-align: center;
+    }
+    .band-popup-overlay.open .band-popup {
+      transform: translateY(0);
+    }
+    .band-popup::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red), var(--green));
+    }
+    .band-popup-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .band-popup-title {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+    .band-popup-title em {
+      color: var(--red);
+      font-style: normal;
+    }
+    .band-popup-link {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+      border: 1px solid var(--green);
+      padding: 10px 24px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .band-popup-link:hover {
+      background: var(--green);
+      color: #080808;
+    }
+    .band-popup-close {
+      position: absolute;
+      top: 12px; right: 16px;
+      background: none;
+      border: none;
+      color: var(--grey);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+    }
+    .band-popup-close:hover { color: var(--white); }
+
+    body.calm .band-popup { border-color: var(--pink); }
+    body.calm .band-popup::before {
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+    }
+    body.calm .band-popup-title em { color: var(--pink); }
+    body.calm .band-popup-link { color: var(--cyan); border-color: var(--cyan); }
+    body.calm .band-popup-link:hover { background: var(--cyan); color: #fff; }
+
+    /* ── INTERESTS KEYWORDS ── */
+    .interests-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .kw {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      color: var(--grey);
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .kw:hover {
+      border-color: var(--red);
+      color: var(--white);
+    }
+    .kw:nth-child(3n+1):hover { border-color: var(--green); }
+    .kw:nth-child(3n+2):hover { border-color: var(--red); }
+    .kw:nth-child(3n+3):hover { border-color: var(--green); }
+    .kw-etc {
+      color: #444;
+      border-style: dashed;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .hero { padding: 0 20px 48px; }
+      section { padding: 60px 20px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .now-item { grid-template-columns: 1fr; gap: 8px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BAND POPUP -->
+  <div class="band-popup-overlay" id="bandOverlay">
+    <div class="band-popup">
+      <button class="band-popup-close" id="bandClose">[ ✕ close ]</button>
+      <span class="band-popup-icon">🎸</span>
+      <p class="band-popup-title">
+        밴드를<br><em>합시다</em>
+      </p>
+      <a href="#links" class="band-popup-link" id="bandLink">contact ↓</a>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">[ 개인 블로그 ]</div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#now">now</a></li>
+      <li><a href="#links">links</a></li>
+    </ul>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span style="font-family:'Space Mono',monospace; font-size:0.6rem; color:var(--green); letter-spacing:0.1em;">click here! -></span>
+    <button class="theme-toggle" id="themeToggle" title="테마 전환">
+      <svg id="sunIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg-text">NOISE</div>
+    <h1 class="hero-name">
+      김<br><span>은솔</span>
+    </h1>
+    <p class="hero-sub">
+      한국외대/컴퓨터공학 전공 <br>
+      <em>취미 수집가· 밴드 · 블로거</em>
+    </p>
+    <div class="hero-scroll">scroll down</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label reveal">01 — about</p>
+    <div class="about-grid">
+      <div class="about-block reveal">
+        <h2>WHO<br>AM I</h2>
+      </div>
+      <div class="about-side reveal">
+        <div class="pill y">
+          <div class="pill-dot"></div>
+          한국외국어대학교 컴퓨터공학 전공(2022~)
+        </div>
+        <div class="pill y">
+          <div class="pill-dot"></div>
+          글 쓰는 사람/ 취미 수집가
+        </div>
+        <div class="pill p band-pill" id="bandPill" title="클릭!" style="cursor:pointer;">
+          <div class="pill-dot"></div>
+          🎸
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOW -->
+  <section id="now" style="background: var(--surface); max-width: 100%; padding: 80px 0;">
+    <div style="max-width:900px; margin:0 auto; padding: 0 32px;">
+      <p class="section-label reveal">02 — now</p>
+      <div class="now-list">
+
+        <div class="now-item reveal">
+          <div><span class="now-item-tag tag-soon">팀 프로젝트</span></div>
+          <div>
+            <div class="now-item-title">[캡스톤]</div>
+            <div class="now-item-desc">AI 기반 영어학습 앱 개발</div>
+          </div>
+        </div>
+
+        <div class="now-item reveal">
+          <div><span class="now-item-tag tag-soon">팀 프로젝트</span></div>
+          <div>
+            <div class="now-item-title">[클라우드 컴퓨팅]</div>
+            <div class="now-item-desc">aws활용 실시간 트래픽 대응 실험</div>
+          </div>
+        </div>
+
+        <div class="now-item reveal">
+          <div><span class="now-item-tag tag-soon">팀 프로젝트</span></div>
+          <div>
+            <div class="now-item-title">[그래프 마이닝]</div>
+            <div class="now-item-desc">코드진행 기반 음악추천 시스템</div>
+          </div>
+        </div>
+
+        <div class="now-item reveal">
+          <div><span class="now-item-tag tag-interest">음악</span></div>
+          <div>
+            <div class="now-item-title">음악</div>
+            <div class="now-item-desc">버스킹/ 미디작곡/ 작사/ 기타연주/ 노래</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section>
+    <p class="section-label reveal">03 — interests</p>
+    <div class="interests-wrap reveal">
+      <span class="kw">영상</span>
+      <span class="kw">음향</span>
+      <span class="kw">미디작곡</span>
+      <span class="kw">스토리텔링</span>
+      <span class="kw">콘텐츠</span>
+      <span class="kw">기획</span>
+      <span class="kw">분석</span>
+      <span class="kw">교육</span>
+      <span class="kw">마케팅</span>
+      <span class="kw kw-etc">etc.</span>
+    </div>
+  </section>
+
+  <!-- LINKS -->
+  <section id="links" style="padding-top: 0;">
+    <p class="section-label reveal">04 — find me</p>
+    <div class="links-grid">
+      <a href="https://www.instagram.com/_silver_s0und" class="link-card reveal" target="_blank">
+        <div class="link-icon ig">📷</div>
+        <div class="link-info">
+          <small>Instagram</small>
+          <span>@_silver_s0und</span>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/silver.soul.k" class="link-card reveal" target="_blank">
+        <div class="link-icon ig">🎸</div>
+        <div class="link-info">
+          <small>Instagram</small>
+          <span>@silver.soul.k</span>
+        </div>
+      </a>
+      <a href="https://m.blog.naver.com/go0d_2" class="link-card reveal" target="_blank">
+        <div class="link-icon blog">✍️</div>
+        <div class="link-info">
+          <small>Blog</small>
+          <span>go0d2=900012=굳이</span>
+        </div>
+      </a>
+      <a href="https://github.com/silversound-code" class="link-card reveal" target="_blank">
+        <div class="link-icon gh">🐙</div>
+        <div class="link-info">
+          <small>GitHub</small>
+          <span>silversound-code</span>
+        </div>
+      </a>
+      <div class="link-card reveal" id="scCard" style="cursor:pointer;">
+        <div class="link-icon sc">🎵</div>
+        <div class="link-info">
+          <small>SoundCloud</small>
+          <span>coming soon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TBC POPUP -->
+  <div class="band-popup-overlay" id="tbcOverlay">
+    <div class="band-popup">
+      <button class="band-popup-close" id="tbcClose">[ ✕ close ]</button>
+      <span class="band-popup-icon">🎧</span>
+      <p class="band-popup-title">To be<br><em>continued...</em></p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 김은솔</span>
+    <span>built with github pages</span>
+    <span>[ stay loud ]</span>
+  </footer>
+
+  <script>
+    // Band popup
+    const bandPill = document.getElementById('bandPill');
+    const bandOverlay = document.getElementById('bandOverlay');
+    const bandClose = document.getElementById('bandClose');
+    const bandLink = document.getElementById('bandLink');
+
+    bandPill.addEventListener('click', () => bandOverlay.classList.add('open'));
+    bandClose.addEventListener('click', () => bandOverlay.classList.remove('open'));
+    bandOverlay.addEventListener('click', (e) => {
+      if (e.target === bandOverlay) bandOverlay.classList.remove('open');
+    });
+    bandLink.addEventListener('click', () => bandOverlay.classList.remove('open'));
+
+    // TBC popup
+    const tbcOverlay = document.getElementById('tbcOverlay');
+    const tbcClose = document.getElementById('tbcClose');
+    document.getElementById('scCard').addEventListener('click', () => tbcOverlay.classList.add('open'));
+    tbcClose.addEventListener('click', () => tbcOverlay.classList.remove('open'));
+    tbcOverlay.addEventListener('click', (e) => {
+      if (e.target === tbcOverlay) tbcOverlay.classList.remove('open');
+    });
+
+    // Theme toggle
+    const toggleBtn = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    let isCalm = false;
+
+    toggleBtn.addEventListener('click', () => {
+      isCalm = !isCalm;
+      document.body.classList.toggle('calm', isCalm);
+
+      // 커서 트레일 도트 숨기기/보이기
+      trail.forEach(t => {
+        t.el.style.opacity = isCalm ? '0' : null;
+      });
+
+      // calm이면 글리치 멈춤, punk면 재시작
+      const nameSpan = document.querySelector('.hero-name span');
+      if (nameSpan) {
+        nameSpan.style.animation = isCalm ? 'none' : '';
+      }
+
+      // sun fill 상태 표시
+      sunIcon.setAttribute('fill', isCalm ? 'currentColor' : 'none');
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Cursor trail
+    const trail = [];
+    for (let i = 0; i < 6; i++) {
+      const dot = document.createElement('div');
+      dot.style.cssText = `
+        position:fixed; pointer-events:none; z-index:9999;
+        width:${6 - i}px; height:${6 - i}px; border-radius:50%;
+        background: ${i < 2 ? '#adff2f' : i < 4 ? '#c41e3a' : '#ece8e1'};
+        opacity:${0.8 - i * 0.12}; transition: transform 0.05s;
+      `;
+      document.body.appendChild(dot);
+      trail.push({ el: dot, x: 0, y: 0 });
+    }
+
+    let mx = 0, my = 0;
+    window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+    function animTrail() {
+      let px = mx, py = my;
+      trail.forEach((t, i) => {
+        t.x += (px - t.x) * 0.35;
+        t.y += (py - t.y) * 0.35;
+        t.el.style.left = t.x - 3 + 'px';
+        t.el.style.top = t.y - 3 + 'px';
+        px = t.x; py = t.y;
+      });
+      requestAnimationFrame(animTrail);
+    }
+    animTrail();
+  </script>
+</body>
+</html>
