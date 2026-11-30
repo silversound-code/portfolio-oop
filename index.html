@@ -7,13 +7,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;700&family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --bg: #080808;
-      --surface: #0f0f0f;
-      --red: #c41e3a;
-      --green: #adff2f;
-      --white: #ece8e1;
-      --grey: #4a4a4a;
-      --border: #1e1e1e;
+      /* ── 디자인 토큰: STAGE 테마 (검은 무대 · LED 스크린 · 청록 연기) ── */
+      --bg: #050607;
+      --surface: #0c0f11;
+      --red: #8fe3ea;      /* 메인: 청록 연기 */
+      --green: #eef3f5;    /* 보조: LED 화이트 */
+      --accent: #ff3b6b;   /* 강조: 아주 가끔만 */
+      --white: #dfe4e7;    /* 본문 */
+      --grey: #6a737a;
+      --border: #1c2226;
+      --led-glow: 0 0 10px rgba(238,243,245,0.55), 0 0 32px rgba(238,243,245,0.22);
+      --haze-glow: 0 0 8px rgba(143,227,234,0.6), 0 0 22px rgba(143,227,234,0.25);
+      --font-display: 'Bebas Neue', 'Noto Sans KR', sans-serif;
+      --font-mono: 'Space Mono', 'Noto Sans KR', monospace;
       /* alias */
       --yellow: var(--green);
       --pink: var(--red);
@@ -805,6 +811,207 @@
       .now-item { grid-template-columns: 1fr; gap: 8px; }
       footer { flex-direction: column; gap: 8px; text-align: center; }
     }
+
+    /* ══════════════════════════════
+    STAGE THEME (기본 테마 전용, calm 테마에는 적용 안 됨)
+    ══════════════════════════════ */
+    body:not(.calm)::before { opacity: 0.07; }
+
+    /* 제목: 좁고 굵은 무대 스크린 글씨 */
+    body:not(.calm) .hero-name,
+    body:not(.calm) .about-block h2,
+    body:not(.calm) .cert-title {
+      font-family: var(--font-display) !important;
+      letter-spacing: 0.04em;
+    }
+    body:not(.calm) .hero-name { color: var(--green); text-shadow: var(--led-glow); }
+    body:not(.calm) .hero-name span { color: var(--red); text-shadow: var(--haze-glow); }
+    body:not(.calm) .about-block h2 { font-size: 3.4rem; color: var(--green); text-shadow: var(--led-glow); }
+
+    body:not(.calm) .nav-links a,
+    body:not(.calm) .section-label,
+    body:not(.calm) .hero-tag,
+    body:not(.calm) .hero-scroll,
+    body:not(.calm) .pill,
+    body:not(.calm) .now-item-tag,
+    body:not(.calm) .kw,
+    body:not(.calm) .link-info small,
+    body:not(.calm) .band-popup-close,
+    body:not(.calm) .band-popup-link,
+    body:not(.calm) footer { font-family: var(--font-mono); }
+
+    /* 상단 메뉴 + 철제 트러스 */
+    body:not(.calm) nav { background: rgba(5,6,7,0.92); border-bottom-color: rgba(160,175,182,0.25); }
+    body:not(.calm) nav::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 100%;
+      height: 16px;
+      background:
+        repeating-linear-gradient(45deg,  transparent 0 10px, rgba(160,175,182,0.16) 10px 11px),
+        repeating-linear-gradient(-45deg, transparent 0 10px, rgba(160,175,182,0.16) 10px 11px);
+      border-bottom: 1px solid rgba(160,175,182,0.2);
+      pointer-events: none;
+    }
+    body:not(.calm) .nav-logo { font-family: var(--font-display); font-size: 1.4rem; color: var(--green); text-shadow: var(--led-glow); }
+    body:not(.calm) .nav-links a:hover { color: var(--red); text-shadow: var(--haze-glow); }
+
+    /* 히어로: 하얗게 빛나는 LED 스크린 + 바닥 연기 */
+    body:not(.calm) .hero-bg-text {
+      top: 50%;
+      left: auto;
+      right: 7%;
+      transform: translateY(-46%);
+      width: min(34vw, 420px);
+      height: 62vh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 4%;
+      font-size: clamp(80px, 11vw, 170px);
+      color: #14191c;
+      -webkit-text-stroke: 0;
+      letter-spacing: 0.02em;
+      background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.07) 0 1px, transparent 1px 3px),
+        radial-gradient(ellipse at 50% 35%, #f6f9fa 0%, #d3dadd 45%, #8e989d 100%);
+      box-shadow: 0 0 60px rgba(238,243,245,0.22), 0 0 160px rgba(143,227,234,0.12);
+      outline: 3px dotted rgba(238,243,245,0.85);
+      outline-offset: 10px;
+      overflow: hidden;
+      animation: stage-flicker 7s infinite;
+    }
+    @keyframes stage-flicker {
+      0%, 90%, 100% { opacity: 1; }
+      91% { opacity: 0.82; }
+      92% { opacity: 1; }
+      95% { opacity: 0.9; }
+    }
+    body:not(.calm) .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 35% at 55% 100%, rgba(143,227,234,0.2), transparent 70%),
+        radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.5) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body:not(.calm) .hero-tag,
+    body:not(.calm) .hero-name,
+    body:not(.calm) .hero-sub,
+    body:not(.calm) .hero-scroll { position: relative; z-index: 1; }
+    body:not(.calm) .hero-sub em { color: var(--red); }
+    body:not(.calm) .hero-scroll::before { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+    /* 섹션 라벨 + LED 점 라인 */
+    body:not(.calm) .section-label { color: var(--red); text-shadow: var(--haze-glow); }
+    body:not(.calm) .section-label::before { content: '■'; font-size: 0.5rem; }
+    body:not(.calm) .section-label::after {
+      height: 4px;
+      background: radial-gradient(circle, rgba(238,243,245,0.85) 1px, transparent 1.6px) 0 50% / 8px 4px repeat-x;
+    }
+
+    /* works 섹션: 위에서 내려오는 연기 */
+    body:not(.calm) #works {
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(143,227,234,0.07), transparent 70%),
+        var(--surface) !important;
+    }
+
+    body:not(.calm) .about-block p,
+    body:not(.calm) .now-item-desc { color: #8b959b; }
+    body:not(.calm) .pill { border-color: var(--border); }
+    body:not(.calm) .pill.y::before { background: var(--green); box-shadow: var(--led-glow); }
+    body:not(.calm) .pill.p::before { background: var(--red); box-shadow: var(--haze-glow); }
+    body:not(.calm) .y .pill-dot { background: var(--green); }
+    body:not(.calm) .p .pill-dot { background: var(--red); }
+    body:not(.calm) .pill:hover { border-color: var(--red); box-shadow: var(--haze-glow); color: var(--white); }
+
+    body:not(.calm) .tag-soon     { color: var(--green); border-color: var(--green); box-shadow: 0 0 8px rgba(238,243,245,0.3); }
+    body:not(.calm) .tag-interest,
+    body:not(.calm) .tag-active   { color: var(--red); border-color: var(--red); box-shadow: 0 0 8px rgba(143,227,234,0.3); }
+    body:not(.calm) .now-item:hover { background: rgba(143,227,234,0.04); }
+
+    body:not(.calm) .kw:hover,
+    body:not(.calm) .kw:nth-child(n):hover { border-color: var(--red); box-shadow: var(--haze-glow); }
+
+    body:not(.calm) .link-card:hover { border-color: var(--green); box-shadow: var(--led-glow); background: rgba(238,243,245,0.03); }
+    body:not(.calm) .link-card:hover::after { color: var(--green); }
+    body:not(.calm) .link-icon.ig   { background: rgba(255,59,107,0.14); }
+    body:not(.calm) .link-icon.yt   { background: rgba(255,59,107,0.14); }
+    body:not(.calm) .link-icon.blog,
+    body:not(.calm) .link-icon.gh,
+    body:not(.calm) .link-icon.sc   { background: rgba(143,227,234,0.1); }
+
+    body:not(.calm) .band-popup { border-color: var(--green); box-shadow: var(--led-glow); }
+    body:not(.calm) .band-popup::before { background: linear-gradient(90deg, var(--green), var(--red)); }
+    body:not(.calm) .band-popup-title em { color: var(--red); }
+    body:not(.calm) .band-popup-link { color: var(--red); border-color: var(--red); }
+    body:not(.calm) .band-popup-link:hover { background: var(--red); color: #050607; }
+
+    body:not(.calm) .theme-toggle:hover { border-color: var(--green); color: var(--green); box-shadow: var(--led-glow); }
+    body:not(.calm) footer { color: #3a4246; }
+
+    /* 호버 시 짧은 글리치 */
+    @keyframes stage-glitch {
+      0%   { transform: translate(0); text-shadow: 2px 0 var(--accent), -2px 0 var(--red); }
+      25%  { transform: translate(-2px, 1px); }
+      50%  { transform: translate(2px, -1px); text-shadow: -2px 0 var(--accent), 2px 0 var(--red); }
+      75%  { transform: translate(-1px, 0); }
+      100% { transform: none; }
+    }
+    body:not(.calm) .nav-links a:hover,
+    body:not(.calm) .now-item:hover .now-item-title,
+    body:not(.calm) .kw:hover,
+    body:not(.calm) .link-card:hover .link-info span {
+      display: inline-block;
+      animation: stage-glitch 0.3s steps(2) 1;
+    }
+
+    @media (max-width: 600px) {
+      body:not(.calm) .hero-bg-text {
+        right: 50%;
+        transform: translate(50%, -62%);
+        width: 70vw;
+        height: 44vh;
+        opacity: 0.4;
+        animation: none;
+      }
+    }
+
+    /* ── 심박선 (히어로 스크린) ── */
+    .hero-bg-text svg { width: min(60vw, 720px); height: auto; display: block; }
+    .ecg path {
+      stroke: rgba(245,230,66,0.08);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+    body.calm .ecg path { stroke: rgba(194,85,110,0.12); }
+    body:not(.calm) .hero-bg-text { align-items: center; padding: 0; }
+    body:not(.calm) .hero-bg-text svg { width: 82%; }
+    body:not(.calm) .ecg path {
+      stroke: #14191c;
+      stroke-width: 3.2;
+      filter: drop-shadow(0 0 2px rgba(20,25,28,0.35));
+      animation: ecg-draw 3.2s ease-in-out infinite;
+    }
+    @keyframes ecg-draw {
+      0%   { stroke-dashoffset: 1; opacity: 1; }
+      55%  { stroke-dashoffset: 0; opacity: 1; }
+      85%  { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    /* 움직임 줄이기 설정 시 애니메이션 끄기 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+      .hero-tag, .hero-name, .hero-sub, .hero-scroll, .reveal { opacity: 1 !important; transform: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -815,7 +1022,7 @@
       <button class="band-popup-close" id="bandClose">[ ✕ close ]</button>
       <span class="band-popup-icon">🎸</span>
       <p class="band-popup-title">
-        밴드를<br><em>합시다</em>
+        🎸🎸🎸
       </p>
       <a href="#links" class="band-popup-link" id="bandLink">contact ↓</a>
     </div>
@@ -823,10 +1030,10 @@
 
   <!-- NAV -->
   <nav>
-    <div class="nav-logo">[ 개인 블로그 ]</div>
+    <div class="nav-logo">[ silversound ]</div>
     <ul class="nav-links">
       <li><a href="#about">about</a></li>
-      <li><a href="#now">now</a></li>
+      <li><a href="#works">works</a></li>
       <li><a href="#links">links</a></li>
     </ul>
     <div style="display:flex; align-items:center; gap:8px;">
@@ -849,13 +1056,17 @@
 
   <!-- HERO -->
   <div class="hero">
-    <div class="hero-bg-text">NOISE</div>
+    <div class="hero-bg-text" aria-hidden="true">
+      <svg class="ecg" viewBox="0 0 260 120" fill="none">
+        <path pathLength="1" d="M60 96 L24 60 C8 44 14 20 36 20 C48 20 57 28 60 38 C63 28 72 20 84 20 C106 20 112 44 98 58 C102 54 106 66 118 66 L130 66 L137 54 L145 80 L155 12 L166 108 L176 42 L184 74 L192 60 L200 66 L238 66"/>
+      </svg>
+    </div>
     <h1 class="hero-name">
       김<br><span>은솔</span>
     </h1>
     <p class="hero-sub">
-      한국외대/컴퓨터공학 전공 <br>
-      <em>취미 수집가· 밴드 · 블로거</em>
+      silversound<br>
+      <em>HUFS_CS</em>
     </p>
     <div class="hero-scroll">scroll down</div>
   </div>
@@ -876,7 +1087,7 @@
         </div>
         <div class="pill y">
           <div class="pill-dot"></div>
-          글 쓰는 사람/ 취미 수집가
+          블로그 운영
         </div>
         <div class="pill p band-pill" id="bandPill" title="클릭!" style="cursor:pointer;">
           <div class="pill-dot"></div>
@@ -887,9 +1098,9 @@
   </section>
 
   <!-- NOW -->
-  <section id="now" style="background: var(--surface); max-width: 100%; padding: 80px 0;">
+  <section id="works" style="background: var(--surface); max-width: 100%; padding: 80px 0;">
     <div style="max-width:900px; margin:0 auto; padding: 0 32px;">
-      <p class="section-label reveal">02 — now</p>
+      <p class="section-label reveal">02 — works</p>
       <div class="now-list">
 
         <div class="now-item reveal">
@@ -917,10 +1128,10 @@
         </div>
 
         <div class="now-item reveal">
-          <div><span class="now-item-tag tag-interest">음악</span></div>
+          <div><span class="now-item-tag tag-interest">others</span></div>
           <div>
-            <div class="now-item-title">음악</div>
-            <div class="now-item-desc">버스킹/ 미디작곡/ 작사/ 기타연주/ 노래</div>
+            <div class="now-item-title">others</div>
+            <div class="now-item-desc">블로그 주 1회 업로드/ 기타 연주/ 음악 작업</div>
           </div>
         </div>
 
@@ -956,18 +1167,11 @@
           <span>@_silver_s0und</span>
         </div>
       </a>
-      <a href="https://www.instagram.com/silver.soul.k" class="link-card reveal" target="_blank">
-        <div class="link-icon ig">🎸</div>
-        <div class="link-info">
-          <small>Instagram</small>
-          <span>@silver.soul.k</span>
-        </div>
-      </a>
       <a href="https://m.blog.naver.com/go0d_2" class="link-card reveal" target="_blank">
         <div class="link-icon blog">✍️</div>
         <div class="link-info">
           <small>Blog</small>
-          <span>go0d2=900012=굳이</span>
+          <span>go0d2</span>
         </div>
       </a>
       <a href="https://github.com/silversound-code" class="link-card reveal" target="_blank">
@@ -977,7 +1181,14 @@
           <span>silversound-code</span>
         </div>
       </a>
-      <div class="link-card reveal" id="scCard" style="cursor:pointer;">
+      <div class="link-card reveal tbc-card" style="cursor:pointer;">
+        <div class="link-icon yt">▶️</div>
+        <div class="link-info">
+          <small>YouTube</small>
+          <span>coming soon</span>
+        </div>
+      </div>
+      <div class="link-card reveal tbc-card" id="scCard" style="cursor:pointer;">
         <div class="link-icon sc">🎵</div>
         <div class="link-info">
           <small>SoundCloud</small>
@@ -1000,7 +1211,7 @@
   <footer>
     <span>© 2026 김은솔</span>
     <span>built with github pages</span>
-    <span>[ stay loud ]</span>
+    <span>[ silversound ]</span>
   </footer>
 
   <script>
@@ -1020,7 +1231,8 @@
     // TBC popup
     const tbcOverlay = document.getElementById('tbcOverlay');
     const tbcClose = document.getElementById('tbcClose');
-    document.getElementById('scCard').addEventListener('click', () => tbcOverlay.classList.add('open'));
+    document.querySelectorAll('.tbc-card').forEach(card =>
+      card.addEventListener('click', () => tbcOverlay.classList.add('open')));
     tbcClose.addEventListener('click', () => tbcOverlay.classList.remove('open'));
     tbcOverlay.addEventListener('click', (e) => {
       if (e.target === tbcOverlay) tbcOverlay.classList.remove('open');
@@ -1069,7 +1281,7 @@
       dot.style.cssText = `
         position:fixed; pointer-events:none; z-index:9999;
         width:${6 - i}px; height:${6 - i}px; border-radius:50%;
-        background: ${i < 2 ? '#adff2f' : i < 4 ? '#c41e3a' : '#ece8e1'};
+        background: ${i < 2 ? '#eef3f5' : i < 4 ? '#8fe3ea' : '#5a6a70'};
         opacity:${0.8 - i * 0.12}; transition: transform 0.05s;
       `;
       document.body.appendChild(dot);
